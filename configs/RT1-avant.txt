@@ -1,0 +1,140 @@
+! Copie publique : secrets masques (<hidden>).
+acces interdit  tous sauf aux admins 
+
+User Access Verification
+
+Username: admin
+Password: 
+
+RT1>en
+Password: 
+RT1#show running-config
+Building configuration...
+
+Current configuration : 1996 bytes
+!
+version 15.4
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname RT1
+!
+no logging console
+!
+!
+enable secret 5 <hidden>!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+ username admin secret 5 <hidden>!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+ip domain-name form-it100.loc
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/0.11
+ encapsulation dot1Q 21
+ ip address 192.168.11.254 255.255.255.0
+ ip helper-address 192.168.13.200
+ ip nat outside
+ shutdown
+!
+interface GigabitEthernet0/0/0.12
+ encapsulation dot1Q 11
+ ip address 192.168.12.254 255.255.255.0
+ ip helper-address 192.168.12.200
+ ip nat inside
+!
+interface GigabitEthernet0/0/0.13
+ encapsulation dot1Q 23
+ ip address 192.168.13.254 255.255.255.0
+ ip helper-address 192.168.13.200
+ ip nat inside
+ shutdown
+!
+interface GigabitEthernet0/0/0.14
+ encapsulation dot1Q 13
+ ip address 192.168.14.254 255.255.255.0
+ ip helper-address 192.168.14.200
+ ip nat inside
+!
+interface GigabitEthernet0/0/0.15
+ encapsulation dot1Q 15
+ ip address 192.168.15.14 255.255.255.240
+ ip helper-address 192.168.15.1
+ ip nat outside
+ shutdown
+!
+interface GigabitEthernet0/0/1
+ ip address 94.100.0.1 255.255.255.0
+ ip nat outside
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip nat inside source list 1 interface GigabitEthernet0/0/1 overload
+ip classless
+!
+ip flow-export version 9
+!
+!
+access-list 1 permit 192.168.11.0 0.0.0.255
+access-list 1 permit 192.168.12.0 0.0.0.255
+access-list 1 permit 192.168.13.0 0.0.0.255
+access-list 1 permit 192.168.14.0 0.0.0.255
+access-list 1 permit 192.168.15.0 0.0.0.15
+!
+banner motd ^C acces interdit  tous sauf aux admins ^C
+!
+!
+!
+!
+line con 0
+ login local
+!
+line aux 0
+!
+line vty 0 4
+ login local
+ transport input ssh
+!
+!
+!
+end
